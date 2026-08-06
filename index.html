@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MEDIA FEUD</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&family=Anton&display=swap');
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Montserrat', Arial, sans-serif;
+    background:
+      radial-gradient(1100px 500px at 22% -8%, rgba(255,211,77,0.16), transparent 60%),
+      radial-gradient(1100px 500px at 78% -8%, rgba(0,180,255,0.10), transparent 60%),
+      radial-gradient(ellipse at top, #0c2b6b 0%, #041033 55%, #01041a 100%);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:26px 16px 50px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+    opacity:0.5;
+  }
+  body::after{
+    content:'';
+    position:fixed;
+    left:0; right:0; bottom:0; height:38vh;
+    pointer-events:none;
+    background:radial-gradient(ellipse at 50% 100%, rgba(255,211,77,0.10), transparent 65%);
+  }
+
+  /* TV FRAME */
+  .tv-wrapper{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:100%;
+    max-width:1200px;
+  }
+  .tv-frame{
+    width:100%;
+    aspect-ratio:16/9;
+    background:linear-gradient(155deg,#2a2a2e 0%,#111113 55%,#050506 100%);
+    border-radius:24px;
+    padding:24px;
+    box-shadow:
+      0 30px 70px rgba(0,0,0,0.65),
+      inset 0 0 0 2px rgba(255,255,255,0.06),
+      inset 0 2px 6px rgba(255,255,255,0.08);
+    position:relative;
+  }
+  .tv-frame::before{
+    content:'';
+    position:absolute;
+    top:9px; left:50%;
+    transform:translateX(-50%);
+    width:6px; height:6px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #444, #111);
+    box-shadow:0 0 3px rgba(0,0,0,0.9);
+  }
+  .tv-screen{
+    width:100%;
+    height:100%;
+    background:#000;
+    border-radius:10px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    position:relative;
+    box-shadow:inset 0 0 40px rgba(0,0,0,0.85);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:26px 20px;
+  }
+  .tv-stand-neck{
+    width:130px;
+    height:22px;
+    margin:0 auto;
+    background:linear-gradient(155deg,#2a2a2e,#050506);
+    clip-path:polygon(22% 0, 78% 0, 96% 100%, 4% 100%);
+  }
+  .tv-stand-base{
+    width:240px;
+    height:12px;
+    margin:0 auto;
+    background:linear-gradient(180deg,#1c1c1e,#050506);
+    border-radius:6px;
+    box-shadow:0 6px 14px rgba(0,0,0,0.5);
+  }
+
+  /* STAGE FRAME */
+  .stage{
+    width:100%;
+    max-width:1100px;
+    background:linear-gradient(180deg, #0a1f52 0%, #071438 100%);
+    border:6px solid #d4af37;
+    border-radius:16px;
+    box-shadow:
+      0 0 60px rgba(212,175,55,0.3),
+      0 20px 50px rgba(0,0,0,0.5),
+      inset 0 0 40px rgba(0,0,0,0.55),
+      inset 0 2px 0 rgba(255,255,255,0.15);
+    padding:30px 30px 30px;
+    position:relative;
+  }
+  .marquee{
+    position:absolute;
+    left:14px; right:14px;
+    height:10px;
+    display:flex;
+    justify-content:space-between;
+    pointer-events:none;
+  }
+  .marquee.top{ top:-19px; }
+  .marquee.bottom{ bottom:-19px; }
+  .bulb{
+    width:7px;height:7px;
+    border-radius:50%;
+    background:#ffe9a8;
+    box-shadow:0 0 6px 2px rgba(255,211,77,0.5);
+    animation:bulb-chase 1.6s ease-in-out infinite;
+  }
+  @keyframes bulb-chase{
+    0%, 100%{ opacity:0.25; box-shadow:0 0 4px 1px rgba(255,211,77,0.25); }
+    50%{ opacity:1; box-shadow:0 0 10px 3px rgba(255,211,77,0.85); }
+  }
+
+  .logo-wrap{
+    text-align:center;
+    margin-bottom:2px;
+  }
+  .logo{
+    display:inline-block;
+    font-family:'Anton', 'Montserrat', sans-serif;
+    font-weight:400;
+    font-style:normal;
+    font-size:56px;
+    letter-spacing:3px;
+    margin:0;
+    line-height:1;
+    background:linear-gradient(100deg,
+      #c98f0a 0%, #ffe9a8 20%, #ffd34d 35%, #ffe9a8 45%, #c98f0a 60%, #ffd34d 80%, #ffe9a8 100%);
+    background-size:250% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 3px 0 rgba(0,0,0,0.45);
+    animation:shimmer 5s linear infinite;
+  }
+  @keyframes shimmer{
+    0%{ background-position:0% 0; }
+    100%{ background-position:250% 0; }
+  }
+  .logo-rule{
+    width:220px;
+    height:3px;
+    margin:6px auto 12px;
+    background:linear-gradient(90deg, transparent, #ffd34d, transparent);
+  }
+  .subtitle{
+    text-align:center;
+    color:#9fb3d9;
+    font-size:12px;
+    letter-spacing:3px;
+    margin-bottom:6px;
+    font-weight:700;
+  }
+  .round-progress{
+    text-align:center;
+    color:#ffd34d;
+    font-size:12px;
+    letter-spacing:3px;
+    font-weight:700;
+    margin-bottom:18px;
+  }
+
+  /* ROUND NAV */
+  .round-nav{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .round-nav button{
+    font-family:inherit;
+    background:linear-gradient(180deg,#16336e,#0a1f52);
+    color:#9fb3d9;
+    border:1px solid #3a5590;
+    border-radius:20px;
+    padding:7px 16px;
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+    letter-spacing:1px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .round-nav button.active{
+    color:#0a1f52;
+    background:linear-gradient(180deg,#ffe9a8,#ffd34d);
+    border-color:#ffd34d;
+    box-shadow:0 3px 10px rgba(255,211,77,0.4);
+  }
+  .round-nav button:hover:not(.active){color:#fff;border-color:#ffd34d;transform:translateY(-1px);}
+
+  /* QUESTION BANNER */
+  .question-banner{
+    background:linear-gradient(180deg,#122a66,#0a1f52);
+    border:2px solid #ffd34d;
+    border-radius:10px;
+    padding:14px 22px;
+    text-align:center;
+    margin-bottom:16px;
+    position:relative;
+  }
+  .question-text{
+    font-size:19px;
+    font-weight:700;
+    color:#fff;
+  }
+  .winner-box{
+    display:none;
+    padding:10px 0 4px;
+  }
+  .winner-text{
+    font-size:36px;
+    font-weight:900;
+    color:#ffd34d;
+    text-shadow:0 0 20px rgba(255,211,77,0.7);
+    margin-bottom:8px;
+  }
+  .winner-sub{
+    font-size:16px;
+    color:#fff;
+    font-weight:700;
+  }
+  .confetti-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:500;
+  }
+  .confetti-piece{
+    position:absolute;
+    top:-20px;
+    width:9px;height:14px;
+    opacity:0.9;
+    animation:confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall{
+    0%{ transform:translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(110vh) rotate(540deg); opacity:0.9; }
+  }
+
+  /* TIMER */
+  .timer-row{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:14px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+  }
+  .timer-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#0a1f52;
+    border:3px solid #ffd34d;
+    border-radius:40px;
+    padding:6px 22px;
+  }
+  .timer-label{color:#9fb3d9;font-size:11px;letter-spacing:2px;font-weight:700;}
+  .timer-value{
+    font-size:26px;
+    font-weight:900;
+    color:#ffd34d;
+    min-width:36px;
+    text-align:center;
+  }
+  .timer-box.low-time{
+    border-color:#e0201f;
+    animation:pulse-timer 0.6s infinite;
+  }
+  .timer-box.low-time .timer-value{color:#ff5a52;}
+  @keyframes pulse-timer{
+    0%{box-shadow:0 0 0 rgba(224,32,31,0.6);}
+    50%{box-shadow:0 0 18px rgba(224,32,31,0.9);}
+    100%{box-shadow:0 0 0 rgba(224,32,31,0.6);}
+  }
+  .btn-start-timer{
+    font-family:inherit;
+    background:linear-gradient(180deg,#ffe9a8,#ffd34d);
+    color:#0a1f52;
+    border:2px solid #ffd34d;
+    border-radius:30px;
+    padding:10px 22px;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:1px;
+    cursor:pointer;
+    box-shadow:0 3px 0 #a97c00, 0 6px 14px rgba(255,211,77,0.3);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn-start-timer:hover:not(:disabled){ transform:translateY(-2px); box-shadow:0 5px 0 #a97c00, 0 10px 18px rgba(255,211,77,0.4); }
+  .btn-start-timer:disabled{
+    opacity:0.35;
+    cursor:not-allowed;
+    background:#3a5590;
+    color:#9fb3d9;
+    border-color:#3a5590;
+    box-shadow:none;
+  }
+
+  /* BOARD */
+  .board{
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+    margin-bottom:22px;
+  }
+  .answer-row{
+    display:flex;
+    align-items:stretch;
+    height:64px;
+    gap:10px;
+    cursor:pointer;
+  }
+  .answer-row.disabled{cursor:not-allowed;}
+  .answer-row.disabled .flip-wrap{opacity:0.4;}
+  .rank{
+    width:56px;
+    flex-shrink:0;
+    border-radius:8px;
+    background:linear-gradient(180deg,#16336e,#0a1f52);
+    border:2px solid #4468ad;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Anton', sans-serif;
+    font-size:24px;color:#ffd34d;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,0.08), inset 0 -3px 6px rgba(0,0,0,0.35);
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .answer-row.revealed .rank{
+    background:linear-gradient(180deg,#c9970f,#a97c00);
+    border-color:#ffe9a8;
+    color:#fff8e5;
+  }
+
+  .flip-wrap{
+    flex:1;
+    perspective:1000px;
+  }
+  .card-inner{
+    position:relative;
+    width:100%; height:100%;
+    transform-style:preserve-3d;
+    transition:transform .55s cubic-bezier(.4,.15,.2,1);
+    border-radius:8px;
+  }
+  .answer-row.revealed .card-inner{ transform:rotateY(180deg); }
+  .card-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border-radius:8px;
+    display:flex; align-items:center;
+    overflow:hidden;
+  }
+  .card-front{
+    background:linear-gradient(180deg,#1a3a7a,#0e2456);
+    border:2px solid #4468ad;
+    justify-content:center;
+    color:#5578b8;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:5px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,0.06), inset 0 -6px 10px rgba(0,0,0,0.3);
+  }
+  .card-back{
+    background:linear-gradient(180deg,#fff3cc,#ffd34d 55%,#f0b91f);
+    border:2px solid #a97c00;
+    transform:rotateY(180deg);
+    justify-content:space-between;
+    padding:0 20px;
+    color:#0a1f52;
+    font-size:17px;
+    font-weight:800;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,0.6), inset 0 -4px 8px rgba(120,80,0,0.25);
+  }
+  .points{
+    background:#0a1f52;
+    color:#ffd34d;
+    font-weight:900;
+    padding:6px 14px;
+    border-radius:5px;
+    font-size:15px;
+    flex-shrink:0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+
+  /* STRIKES */
+  .strikes-row{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+  }
+  .strike-group{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .strike-label{color:#9fb3d9;font-size:11px;letter-spacing:2px;font-weight:700;min-width:120px;text-align:right;}
+  .strike-x{
+    width:40px;height:40px;
+    border:3px solid #7a1010;
+    border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;font-weight:900;color:#7a1010;
+    background:#1a0505;
+    opacity:0.35;
+  }
+  .strike-x.active{
+    background:#e0201f;
+    color:#fff;
+    border-color:#ff5a52;
+    opacity:1;
+    box-shadow:0 0 16px rgba(224,32,31,0.8);
+  }
+
+  /* STRIKE FLASH OVERLAY */
+  .strike-flash{
+    position:fixed;
+    inset:0;
+    background:rgba(20,0,0,0.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+    pointer-events:none;
+  }
+  .strike-flash.show{display:flex;}
+  /* COIN TOSS OVERLAY */
+  .coin-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(1,4,26,0.82);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:1000;
+    backdrop-filter:blur(2px);
+  }
+  .coin-overlay.show{ display:flex; }
+  .coin-label{
+    color:#9fb3d9;
+    font-size:14px;
+    letter-spacing:3px;
+    font-weight:700;
+    margin-bottom:26px;
+  }
+  .coin-wrap{
+    perspective:700px;
+    margin-bottom:22px;
+  }
+  .coin{
+    width:120px;
+    height:120px;
+    position:relative;
+    transform-style:preserve-3d;
+    transform:rotateY(0deg);
+  }
+  .coin-face{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Anton','Montserrat',sans-serif;
+    font-size:46px;
+    color:#0a1f52;
+    backface-visibility:hidden;
+    border:4px solid #a97c00;
+    box-shadow:0 0 24px rgba(255,211,77,0.55), inset 0 0 16px rgba(0,0,0,0.3);
+  }
+  .coin-front{
+    background:linear-gradient(145deg,#ffe9a8,#ffd34d);
+  }
+  .coin-back{
+    background:linear-gradient(145deg,#ffd34d,#c98f0a);
+    transform:rotateY(180deg);
+  }
+  .coin.tossing-a{ animation:coin-flip-a 1.5s cubic-bezier(.25,.75,.3,1) forwards; }
+  .coin.tossing-b{ animation:coin-flip-b 1.5s cubic-bezier(.25,.75,.3,1) forwards; }
+  @keyframes coin-flip-a{
+    0%{ transform:rotateY(0deg) translateY(0); }
+    45%{ transform:rotateY(900deg) translateY(-70px); }
+    100%{ transform:rotateY(1440deg) translateY(0); }
+  }
+  @keyframes coin-flip-b{
+    0%{ transform:rotateY(0deg) translateY(0); }
+    45%{ transform:rotateY(900deg) translateY(-70px); }
+    100%{ transform:rotateY(1620deg) translateY(0); }
+  }
+  .coin-result{
+    font-family:'Anton','Montserrat',sans-serif;
+    font-size:28px;
+    color:#ffd34d;
+    text-shadow:0 0 18px rgba(255,211,77,0.7);
+    letter-spacing:1px;
+    opacity:0;
+    transition:opacity .3s ease;
+    text-align:center;
+  }
+  .coin-result.show{ opacity:1; }
+
+  .strike-flash .big-x{
+    font-size:180px;
+    font-weight:900;
+    color:#ff2a20;
+    text-shadow:0 0 40px rgba(255,42,32,0.9);
+    animation:pop .45s ease;
+  }
+  @keyframes pop{
+    0%{transform:scale(0.3);opacity:0;}
+    60%{transform:scale(1.15);opacity:1;}
+    100%{transform:scale(1);opacity:1;}
+  }
+
+  /* SCOREBOARD */
+  .scoreboard{
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+    margin-bottom:18px;
+  }
+  .team{
+    flex:1;
+    background:linear-gradient(180deg,#0e2456,#0a1f52);
+    border:3px solid #3a5590;
+    border-radius:12px;
+    padding:14px 16px 12px;
+    text-align:center;
+    position:relative;
+    transition:border-color .2s ease, box-shadow .2s ease;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,0.06);
+  }
+  .team.active-turn{
+    border-color:#ffd34d;
+    box-shadow:0 0 24px rgba(255,211,77,0.6), inset 0 2px 0 rgba(255,255,255,0.1);
+  }
+  .turn-tag{
+    position:absolute;
+    top:-11px; left:50%; transform:translateX(-50%);
+    background:#ffd34d;
+    color:#0a1f52;
+    padding:1px 12px;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:2px;
+    border-radius:10px;
+    display:none;
+  }
+  .team.active-turn .turn-tag{display:block;}
+
+  .team-name{
+    background:transparent;
+    border:none;
+    color:#fff;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    text-align:center;
+    width:100%;
+    letter-spacing:1px;
+    margin-bottom:8px;
+  }
+  .score-panel{
+    background:#040a1c;
+    border-radius:8px;
+    padding:6px 0 8px;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,211,77,0.15);
+  }
+  .score{
+    font-family:'Anton', sans-serif;
+    font-size:40px;
+    color:#ffd34d;
+    text-shadow:0 0 10px rgba(255,211,77,0.65), 0 0 2px rgba(255,211,77,0.9);
+    line-height:1;
+  }
+  .score-adjust{font-size:10px;color:#6a83b8;margin-top:6px;}
+  .score-adjust button{
+    font-family:inherit;
+    background:#122a66;
+    color:#9fb3d9;
+    border:1px solid #3a5590;
+    border-radius:4px;
+    width:20px;height:20px;
+    font-size:11px;
+    cursor:pointer;
+    margin:0 3px;
+  }
+  .score-adjust button:hover{border-color:#ffd34d;color:#ffd34d;}
+
+  /* CONTROLS */
+  .controls{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .controls button{
+    font-family:inherit;
+    padding:12px 24px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1px;
+    cursor:pointer;
+    border:none;
+    transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .controls button:hover:not(:disabled){ transform:translateY(-2px); }
+  .controls button:active:not(:disabled){ transform:translateY(0); }
+  .btn-strike{
+    background:linear-gradient(180deg,#a3201f,#7a1010);
+    color:#fff;
+    border:2px solid #e0201f;
+    box-shadow:0 3px 0 #4a0808, 0 6px 14px rgba(224,32,31,0.3);
+  }
+  .btn-strike:hover:not(:disabled){ box-shadow:0 5px 0 #4a0808, 0 10px 20px rgba(224,32,31,0.4); filter:brightness(1.1); }
+  .btn-strike:disabled{opacity:0.3;cursor:not-allowed;}
+
+  .btn-next{
+    background:linear-gradient(180deg,#ffe9a8,#ffd34d);
+    color:#0a1f52;
+    border:2px solid #ffd34d;
+    box-shadow:0 3px 0 #a97c00, 0 6px 14px rgba(255,211,77,0.35);
+  }
+  .btn-next:hover:not(:disabled){ box-shadow:0 5px 0 #a97c00, 0 10px 20px rgba(255,211,77,0.45); filter:brightness(1.05); }
+  .btn-next:disabled{opacity:0.3;cursor:not-allowed;background:#3a5590;color:#9fb3d9;border-color:#3a5590;box-shadow:none;}
+
+  .btn-secondary{
+    background:transparent;
+    border:2px solid #3a5590;
+    color:#9fb3d9;
+  }
+  .btn-secondary:hover{color:#fff;border-color:#ffd34d;transform:translateY(-2px);}
+
+  .footer-note{
+    text-align:center;
+    color:#5f78ad;
+    font-size:11px;
+    margin-top:6px;
+    letter-spacing:1px;
+  }
+
+  /* ADMIN DRAWER */
+  .admin-toggle{
+    position:fixed;
+    bottom:22px; right:22px;
+    width:52px; height:52px;
+    border-radius:50%;
+    background:linear-gradient(180deg,#16336e,#0a1f52);
+    border:2px solid #3a5590;
+    color:#ffd34d;
+    font-size:22px;
+    cursor:pointer;
+    z-index:1500;
+    box-shadow:0 6px 16px rgba(0,0,0,0.5);
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .admin-toggle:hover{ transform:translateY(-2px) rotate(25deg); border-color:#ffd34d; }
+
+  .admin-backdrop{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    z-index:1400;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .admin-backdrop.open{ opacity:1; pointer-events:auto; }
+
+  .admin-drawer{
+    position:fixed;
+    top:0; right:0;
+    height:100vh;
+    width:300px;
+    max-width:85vw;
+    background:linear-gradient(180deg,#0a1f52,#071438);
+    border-left:2px solid #3a5590;
+    box-shadow:-10px 0 30px rgba(0,0,0,0.5);
+    z-index:1450;
+    transform:translateX(100%);
+    transition:transform .3s ease;
+    padding:20px 18px;
+    overflow-y:auto;
+  }
+  .admin-drawer.open{ transform:translateX(0); }
+  .admin-drawer-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#ffd34d;
+    font-weight:900;
+    letter-spacing:2px;
+    font-size:14px;
+    margin-bottom:20px;
+    padding-bottom:12px;
+    border-bottom:1px solid #3a5590;
+  }
+  .admin-close{
+    background:none;
+    border:none;
+    color:#9fb3d9;
+    font-size:18px;
+    cursor:pointer;
+  }
+  .admin-close:hover{ color:#fff; }
+  .admin-section{ margin-bottom:24px; }
+  .admin-section-title{
+    color:#9fb3d9;
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .admin-score-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#0e2456;
+    border:1px solid #3a5590;
+    border-radius:8px;
+    padding:8px 12px;
+    margin-bottom:8px;
+    font-size:12px;
+    color:#fff;
+  }
+  .admin-score-btns button{
+    font-family:inherit;
+    background:#122a66;
+    color:#9fb3d9;
+    border:1px solid #3a5590;
+    border-radius:5px;
+    width:36px; height:26px;
+    font-size:11px;
+    cursor:pointer;
+    margin-left:5px;
+  }
+  .admin-score-btns button:hover{ border-color:#ffd34d; color:#ffd34d; }
+  .admin-btn{
+    display:block;
+    width:100%;
+    font-family:inherit;
+    background:transparent;
+    border:2px solid #3a5590;
+    color:#9fb3d9;
+    padding:10px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    cursor:pointer;
+    margin-bottom:10px;
+  }
+  .admin-btn:hover{ color:#fff; border-color:#ffd34d; }
+
+  /* START SCREEN */
+  .start-overlay{
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:
+      radial-gradient(1100px 500px at 50% -10%, rgba(255,211,77,0.14), transparent 60%),
+      radial-gradient(ellipse at top, #0c2b6b 0%, #041033 55%, #01041a 100%);
+  }
+  .start-card{
+    width:100%;
+    max-width:520px;
+    background:linear-gradient(180deg,#0e2456,#071438);
+    border:5px solid #d4af37;
+    border-radius:18px;
+    box-shadow:0 0 60px rgba(212,175,55,0.35), 0 20px 50px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.12);
+    padding:34px 30px 30px;
+    text-align:center;
+  }
+  .start-instructions{
+    color:#9fb3d9;
+    font-size:12.5px;
+    letter-spacing:0.5px;
+    line-height:1.7;
+    margin:14px 0 22px;
+  }
+  .start-team-inputs{
+    display:flex;
+    gap:14px;
+    margin-bottom:26px;
+  }
+  .start-team{
+    flex:1;
+    text-align:left;
+  }
+  .start-team label{
+    display:block;
+    color:#ffd34d;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:2px;
+    margin-bottom:6px;
+  }
+  .start-team input{
+    width:100%;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    color:#fff;
+    background:#040a1c;
+    border:2px solid #3a5590;
+    border-radius:8px;
+    padding:10px 12px;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,0.6);
+  }
+  .start-team input:focus{
+    outline:none;
+    border-color:#ffd34d;
+  }
+  .btn-play{
+    font-family:inherit;
+    width:100%;
+    background:linear-gradient(180deg,#ffe9a8,#ffd34d);
+    color:#0a1f52;
+    border:2px solid #ffd34d;
+    border-radius:10px;
+    padding:16px 22px;
+    font-size:17px;
+    font-weight:900;
+    letter-spacing:2px;
+    cursor:pointer;
+    box-shadow:0 4px 0 #a97c00, 0 10px 22px rgba(255,211,77,0.35);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn-play:hover{ transform:translateY(-2px); box-shadow:0 6px 0 #a97c00, 0 14px 26px rgba(255,211,77,0.45); }
+  .btn-play:active{ transform:translateY(1px); }
+</style>
+</head>
+<body>
+
+<div class="start-overlay" id="startOverlay">
+  <div class="start-card">
+    <div class="logo-wrap">
+      <h1 class="logo" style="font-size:44px;">MEDIA FEUD</h1>
+    </div>
+    <div class="logo-rule"></div>
+    <div class="subtitle">COPYRIGHT &bull; NETIQUETTE &bull; SCAMS &bull; DIGITAL FOOTPRINT</div>
+    <div class="start-instructions">
+      4 ROUNDS &bull; 20 SEGUNDO BAWAT TURN &bull; 3 STRIKES BAWAT TEAM<br>
+      Pindutin ang isang sagot kapag tama, "WRONG GUESS" kapag mali.
+    </div>
+    <div class="start-team-inputs">
+      <div class="start-team">
+        <label>TEAM 1 NAME</label>
+        <input id="startNameA" value="TEAM 01" />
+      </div>
+      <div class="start-team">
+        <label>TEAM 2 NAME</label>
+        <input id="startNameB" value="TEAM 02" />
+      </div>
+    </div>
+    <button class="btn-play" onclick="beginGame()">▶ START GAME</button>
+  </div>
+</div>
+
+<div class="strike-flash" id="strikeFlash"><div class="big-x">✕</div></div>
+<div class="confetti-layer" id="confettiLayer"></div>
+
+<div class="coin-overlay" id="coinOverlay">
+  <div class="coin-label" id="coinLabel">COIN TOSS — SINO ANG UUNA?</div>
+  <div class="coin-wrap">
+    <div class="coin" id="coin">
+      <div class="coin-face coin-front">A</div>
+      <div class="coin-face coin-back">B</div>
+    </div>
+  </div>
+  <div class="coin-result" id="coinResult"></div>
+</div>
+
+<div class="tv-wrapper">
+  <div class="tv-frame">
+    <div class="tv-screen">
+      <div class="stage">
+  <div class="marquee top" id="marqueeTop"></div>
+  <div class="marquee bottom" id="marqueeBottom"></div>
+  <div class="logo-wrap">
+    <h1 class="logo">MEDIA FEUD</h1>
+  </div>
+  <div class="logo-rule"></div>
+  <div class="subtitle">COPYRIGHT &bull; NETIQUETTE &bull; SCAMS &bull; DIGITAL FOOTPRINT</div>
+  <div class="round-progress" id="roundProgress">ROUND 1 OF 4</div>
+
+  <div class="round-nav" id="roundNav"></div>
+
+  <div class="question-banner">
+    <div class="question-text" id="questionText">Loading...</div>
+    <div class="winner-box" id="winnerBox">
+      <div class="winner-text" id="winnerText"></div>
+      <div class="winner-sub" id="winnerSub"></div>
+    </div>
+  </div>
+
+  <div class="timer-row" id="timerRowEl">
+    <div class="timer-box" id="timerBox">
+      <span class="timer-label">TIME LEFT</span>
+      <span class="timer-value" id="timerValue">20</span>
+    </div>
+    <button class="btn-start-timer" id="startTimerBtn" onclick="startTimer()">▶ START TIMER</button>
+  </div>
+
+  <div class="board" id="board"></div>
+
+  <div class="strikes-row" id="strikesRowEl">
+    <div class="strike-group">
+      <span class="strike-label" id="strikeLabelA">TEAM 01 STRIKES</span>
+      <div class="strike-x" id="sA0">✕</div>
+      <div class="strike-x" id="sA1">✕</div>
+      <div class="strike-x" id="sA2">✕</div>
+    </div>
+    <div class="strike-group">
+      <span class="strike-label" id="strikeLabelB">TEAM 02 STRIKES</span>
+      <div class="strike-x" id="sB0">✕</div>
+      <div class="strike-x" id="sB1">✕</div>
+      <div class="strike-x" id="sB2">✕</div>
+    </div>
+  </div>
+
+  <div class="scoreboard">
+    <div class="team team-a" id="teamCardA">
+      <div class="turn-tag">YOUR TURN</div>
+      <input class="team-name" id="nameA" value="TEAM 01" />
+      <div class="score-panel"><div class="score" id="scoreA">0</div></div>
+    </div>
+    <div class="team team-b" id="teamCardB">
+      <div class="turn-tag">YOUR TURN</div>
+      <input class="team-name" id="nameB" value="TEAM 02" />
+      <div class="score-panel"><div class="score" id="scoreB">0</div></div>
+    </div>
+  </div>
+
+  <div class="controls" id="controlsRowEl">
+    <button class="btn-strike" id="strikeBtn" onclick="callStrike()">✕ WRONG GUESS</button>
+    <button class="btn-next" id="nextBtn" onclick="nextRound()" disabled>NEXT ROUND ▶</button>
+  </div>
+
+  <div class="footer-note">BAWAT TURN, 20 SEGUNDO ANG ORAS &bull; PINDUTIN ANG "START TIMER" KAPAG HANDA NA MAGSAGOT &bull; BAWAT TEAM MAY SARILING 3 STRIKES</div>
+      </div>
+    </div>
+  </div>
+  <div class="tv-stand-neck"></div>
+  <div class="tv-stand-base"></div>
+</div>
+
+<button class="admin-toggle" id="adminToggle" onclick="toggleDrawer()" title="Admin Controls">⚙</button>
+<div class="admin-backdrop" id="adminBackdrop" onclick="toggleDrawer()"></div>
+<div class="admin-drawer" id="adminDrawer">
+  <div class="admin-drawer-header">
+    <span>ADMIN CONTROLS</span>
+    <button class="admin-close" onclick="toggleDrawer()">✕</button>
+  </div>
+  <div class="admin-section">
+    <div class="admin-section-title">Manual Score Adjust</div>
+    <div class="admin-score-row">
+      <span id="adminNameA">TEAM 01</span>
+      <div class="admin-score-btns">
+        <button onclick="adjustScore('A',-10)">-10</button>
+        <button onclick="adjustScore('A',10)">+10</button>
+      </div>
+    </div>
+    <div class="admin-score-row">
+      <span id="adminNameB">TEAM 02</span>
+      <div class="admin-score-btns">
+        <button onclick="adjustScore('B',-10)">-10</button>
+        <button onclick="adjustScore('B',10)">+10</button>
+      </div>
+    </div>
+  </div>
+  <div class="admin-section">
+    <div class="admin-section-title">Round Controls</div>
+    <button class="admin-btn" onclick="loadRound(currentRound)">RESTART THIS ROUND</button>
+    <button class="admin-btn" onclick="resetGame()">RESET GAME</button>
+  </div>
+</div>
+
+<script>
+const ROUNDS = [
+  {
+    label: "ROUND 1 \u2014 COPYRIGHT",
+    question: "Magbigay ng mga bagay na bawal mong kopyahin nang walang permiso.",
+    answers: [
+      { text: "Kanta o musika", points: 30 },
+      { text: "Larawan", points: 26 },
+      { text: "Sanaysay o assignment ng iba", points: 20 },
+      { text: "Video o pelikula", points: 14 },
+      { text: "Disenyo o logo", points: 10 },
+    ],
+  },
+  {
+    label: "ROUND 2 \u2014 NETIQUETTE",
+    question: "Ano-ano ang mga bagay na bawal mong gawin sa tuwing ikaw ay online?",
+    answers: [
+      { text: "Mambastos o mang-away", points: 30 },
+      { text: "Magsinungaling o manloko", points: 24 },
+      { text: "Mangkalat ng tsismis", points: 18 },
+      { text: "Mang-spam", points: 16 },
+      { text: "Mang-troll", points: 12 },
+    ],
+  },
+  {
+    label: "ROUND 3 \u2014 SCAMS & FRAUD",
+    question: "Magbigay ng mga bagay na hindi mo dapat ibigay sa hindi mo kakilalang tao online.",
+    answers: [
+      { text: "OTP", points: 32 },
+      { text: "Password", points: 26 },
+      { text: "Pera", points: 18 },
+      { text: "Address ng bahay", points: 14 },
+      { text: "Numero ng cellphone", points: 10 },
+    ],
+  },
+  {
+    label: "ROUND 4 \u2014 FAKE NEWS & DIGITAL FOOTPRINT",
+    question: "Magbigay ng dahilan kung bakit delikado ang mag-post nang basta-basta sa social media.",
+    answers: [
+      { text: "Puwedeng ma-screenshot", points: 30 },
+      { text: "Hindi na mabubura pa kahit i-delete", points: 24 },
+      { text: "Makikita ng future employer", points: 18 },
+      { text: "Puwedeng ikahiya balang araw", points: 16 },
+      { text: "Puwedeng magamit laban sa 'yo", points: 12 },
+    ],
+  },
+];
+
+let currentRound = 0;
+let scores = { A: 0, B: 0 };
+let strikeCounts = { A: 0, B: 0 };
+let activeTeam = 'A';      // whose turn it is to guess right now
+let roundLocked = false;   // true once round has concluded
+let revealedCount = 0;
+let turnPending = false;   // true while the coin toss is deciding who starts the round
+
+const TURN_SECONDS = 20;
+let timeLeft = TURN_SECONDS;
+let timerInterval = null;
+let timerRunning = false;
+
+function buildNav(){
+  const nav = document.getElementById('roundNav');
+  nav.innerHTML = '';
+  ROUNDS.forEach((r, i) => {
+    const btn = document.createElement('button');
+    btn.textContent = 'R' + (i+1);
+    btn.className = i === currentRound ? 'active' : '';
+    btn.onclick = () => loadRound(i);
+    nav.appendChild(btn);
+  });
+}
+
+function otherTeam(t){ return t === 'A' ? 'B' : 'A'; }
+function isOut(t){ return strikeCounts[t] >= 3; }
+
+// Decorative chase-light bulbs along the top/bottom of the stage frame
+function buildMarquee(){
+  const BULB_COUNT = 34;
+  ['marqueeTop','marqueeBottom'].forEach((id, rowIdx) => {
+    const el = document.getElementById(id);
+    el.innerHTML = '';
+    for(let i=0;i<BULB_COUNT;i++){
+      const b = document.createElement('div');
+      b.className = 'bulb';
+      b.style.animationDelay = ((i * 0.09) + (rowIdx * 0.4)) + 's';
+      el.appendChild(b);
+    }
+  });
+}
+
+function burstConfetti(){
+  const layer = document.getElementById('confettiLayer');
+  const colors = ['#ffd34d','#fff3cc','#ff5a52','#00d9ff','#ffffff'];
+  const count = 90;
+  for(let i=0;i<count;i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = (Math.random()*100) + 'vw';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDuration = (2.2 + Math.random()*1.8) + 's';
+    piece.style.animationDelay = (Math.random()*0.6) + 's';
+    piece.style.width = (6 + Math.random()*6) + 'px';
+    piece.style.height = (10 + Math.random()*8) + 'px';
+    layer.appendChild(piece);
+    setTimeout(() => piece.remove(), 4500);
+  }
+}
+
+function loadRound(i, opts){
+  const skipToss = opts && opts.skipToss;
+  currentRound = i;
+  const r = ROUNDS[i];
+  document.getElementById('questionText').textContent = r.question;
+  document.getElementById('roundProgress').textContent = `${r.label} \u2014 ROUND ${i+1} OF ${ROUNDS.length}`;
+
+  // restore normal layout (in case we're coming back from the winner screen)
+  document.getElementById('board').style.display = '';
+  document.getElementById('timerRowEl').style.display = '';
+  document.getElementById('roundNav').style.display = '';
+  document.getElementById('strikesRowEl').style.display = '';
+  document.getElementById('controlsRowEl').style.display = '';
+  document.getElementById('nextBtn').style.display = '';
+  document.getElementById('strikeBtn').style.display = '';
+  document.getElementById('winnerBox').style.display = 'none';
+  document.getElementById('nextBtn').textContent = 'NEXT ROUND ▶';
+
+  strikeCounts = { A: 0, B: 0 };
+  roundLocked = false;
+  revealedCount = 0;
+
+  updateStrikeDisplay();
+  document.getElementById('strikeBtn').textContent = '✕ WRONG GUESS';
+  document.getElementById('nextBtn').disabled = true;
+
+  if(skipToss){
+    // silent setup only (used for the very first pre-load, behind the start screen)
+    activeTeam = Math.random() < 0.5 ? 'A' : 'B';
+    updateTurnDisplay();
+    document.getElementById('strikeBtn').disabled = false;
+  } else {
+    document.getElementById('strikeBtn').disabled = true;
+  }
+
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  r.answers.forEach((a, idx) => {
+    const row = document.createElement('div');
+    row.className = 'answer-row';
+    row.id = 'row-' + idx;
+    row.onclick = () => reveal(idx);
+    row.innerHTML = `
+      <div class="rank">${idx+1}</div>
+      <div class="flip-wrap">
+        <div class="card-inner">
+          <div class="card-face card-front">???</div>
+          <div class="card-face card-back"><span>${a.text}</span><span class="points">${a.points}</span></div>
+        </div>
+      </div>
+    `;
+    board.appendChild(row);
+  });
+  buildNav();
+  readyNextTurn();
+
+  if(!skipToss){
+    runCoinToss();
+  }
+}
+
+// Randomly picks which team starts the round, animating a flipping coin
+// before revealing the result. Board/timer controls stay disabled
+// (via turnPending) until the toss finishes.
+function runCoinToss(){
+  turnPending = true;
+  document.getElementById('strikeBtn').disabled = true;
+  document.getElementById('startTimerBtn').disabled = true;
+
+  const overlay = document.getElementById('coinOverlay');
+  const coin = document.getElementById('coin');
+  const resultEl = document.getElementById('coinResult');
+
+  coin.classList.remove('tossing-a', 'tossing-b');
+  coin.style.transform = 'rotateY(0deg)';
+  resultEl.classList.remove('show');
+  resultEl.textContent = '';
+  overlay.classList.add('show');
+
+  const winner = Math.random() < 0.5 ? 'A' : 'B';
+  playCoinTossSound();
+
+  // restart the animation on the next frame so the class re-triggers
+  requestAnimationFrame(() => {
+    coin.classList.add(winner === 'A' ? 'tossing-a' : 'tossing-b');
+  });
+
+  setTimeout(() => {
+    activeTeam = winner;
+    updateTurnDisplay();
+    const name = document.getElementById('name' + winner).value || (winner === 'A' ? 'TEAM 01' : 'TEAM 02');
+    resultEl.textContent = name.toUpperCase() + ' GOES FIRST!';
+    resultEl.classList.add('show');
+    playCorrectSound();
+  }, 1500);
+
+  setTimeout(() => {
+    overlay.classList.remove('show');
+    turnPending = false;
+    document.getElementById('strikeBtn').disabled = roundLocked;
+    document.getElementById('startTimerBtn').disabled = roundLocked;
+  }, 2700);
+}
+
+function updateTurnDisplay(){
+  document.getElementById('teamCardA').classList.toggle('active-turn', activeTeam === 'A' && !roundLocked);
+  document.getElementById('teamCardB').classList.toggle('active-turn', activeTeam === 'B' && !roundLocked);
+}
+
+function updateStrikeDisplay(){
+  ['A','B'].forEach(t => {
+    for(let i=0;i<3;i++){
+      document.getElementById('s'+t+i).classList.toggle('active', i < strikeCounts[t]);
+    }
+  });
+}
+
+function flashStrike(){
+  const flash = document.getElementById('strikeFlash');
+  flash.classList.add('show');
+  setTimeout(() => flash.classList.remove('show'), 500);
+}
+
+// ---- SOUND ENGINE (synthesized, no audio files needed) ----
+let audioCtx = null;
+function getCtx(){
+  if(!audioCtx){
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function beep(freq, duration, type, vol, delay){
+  const ctx = getCtx();
+  const startAt = ctx.currentTime + (delay || 0);
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type || 'sine';
+  osc.frequency.setValueAtTime(freq, startAt);
+  gain.gain.setValueAtTime(vol || 0.25, startAt);
+  gain.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(startAt);
+  osc.stop(startAt + duration + 0.02);
+}
+function playStartSound(){
+  beep(392, 0.12, 'sine', 0.2, 0);
+  beep(523, 0.16, 'sine', 0.2, 0.13);
+}
+function playCorrectSound(){
+  beep(523, 0.14, 'sine', 0.28, 0);
+  beep(659, 0.14, 'sine', 0.28, 0.13);
+  beep(784, 0.22, 'sine', 0.28, 0.26);
+}
+function playWrongSound(){
+  beep(180, 0.35, 'sawtooth', 0.3, 0);
+  beep(140, 0.4, 'sawtooth', 0.3, 0.12);
+}
+function playTimeUpSound(){
+  beep(160, 0.5, 'square', 0.28, 0);
+  beep(110, 0.6, 'square', 0.28, 0.18);
+}
+function playTickSound(urgent){
+  beep(urgent ? 1200 : 800, urgent ? 0.07 : 0.05, 'square', urgent ? 0.18 : 0.1, 0);
+}
+function playCoinTossSound(){
+  // quick metallic tick-tick-tick while the coin spins
+  beep(1000, 0.05, 'square', 0.12, 0);
+  beep(950, 0.05, 'square', 0.12, 0.18);
+  beep(900, 0.05, 'square', 0.12, 0.36);
+  beep(1050, 0.05, 'square', 0.12, 0.54);
+  beep(980, 0.05, 'square', 0.12, 0.72);
+  beep(1100, 0.05, 'square', 0.12, 0.9);
+}
+function playFanfareSound(){
+  // quick rising victory arpeggio + a little sparkle on top
+  beep(523, 0.16, 'sine', 0.3, 0);
+  beep(659, 0.16, 'sine', 0.3, 0.15);
+  beep(784, 0.16, 'sine', 0.3, 0.30);
+  beep(1047, 0.35, 'sine', 0.32, 0.45);
+  beep(1319, 0.4, 'triangle', 0.18, 0.5);
+  beep(1568, 0.4, 'triangle', 0.14, 0.58);
+}
+
+// ---- TIMER ----
+// Host clicks "Start Timer" for each turn, so there's time to read the
+// question out loud before the 30-second countdown begins.
+function startTimer(){
+  if(roundLocked || timerRunning || turnPending) return;
+  timerRunning = true;
+  document.getElementById('startTimerBtn').disabled = true;
+  playStartSound();
+  clearInterval(timerInterval);
+  timeLeft = TURN_SECONDS;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft > 0) playTickSound(timeLeft <= 5);
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timeUp();
+    }
+  }, 1000);
+}
+
+function stopTimer(){
+  clearInterval(timerInterval);
+  timerRunning = false;
+}
+
+function readyNextTurn(){
+  stopTimer();
+  timeLeft = TURN_SECONDS;
+  updateTimerDisplay();
+  const btn = document.getElementById('startTimerBtn');
+  btn.disabled = roundLocked || turnPending;
+  btn.textContent = '▶ START TIMER';
+}
+
+function updateTimerDisplay(){
+  const box = document.getElementById('timerBox');
+  document.getElementById('timerValue').textContent = timeLeft;
+  box.classList.toggle('low-time', timeLeft <= 5 && timeLeft > 0);
+}
+
+function timeUp(){
+  if(roundLocked) return;
+  playTimeUpSound();
+  flashStrike();
+  strikeCounts[activeTeam]++;
+  updateStrikeDisplay();
+  advanceTurn();
+}
+
+// Moves control to the next eligible team. Skips a team that's already hit
+// 3 strikes; if BOTH teams are out, the round ends.
+function advanceTurn(){
+  const outA = isOut('A'), outB = isOut('B');
+  if(outA && outB){
+    endRound();
+    return;
+  }
+  if(outA){ activeTeam = 'B'; }
+  else if(outB){ activeTeam = 'A'; }
+  else { activeTeam = otherTeam(activeTeam); }
+  updateTurnDisplay();
+  readyNextTurn();
+}
+
+// Correct answer: points go to whichever team currently has the turn,
+// then control rotates to the other eligible team (strict turn-by-turn).
+function reveal(idx){
+  if(roundLocked || turnPending) return;
+  const r = ROUNDS[currentRound];
+  const row = document.getElementById('row-' + idx);
+  if(row.classList.contains('revealed')) return;
+
+  row.classList.add('revealed');
+  const a = r.answers[idx];
+  revealedCount++;
+  playCorrectSound();
+
+  scores[activeTeam] += a.points;
+  document.getElementById('score' + activeTeam).textContent = scores[activeTeam];
+
+  if(revealedCount === r.answers.length){
+    endRound();
+    return;
+  }
+
+  advanceTurn();
+}
+
+// Wrong guess: adds a strike to whichever team is currently answering.
+// Once a team hits 3 strikes they're "out" for the round and get skipped;
+// if both teams are out, the round ends.
+function callStrike(){
+  if(roundLocked || turnPending) return;
+
+  playWrongSound();
+  strikeCounts[activeTeam]++;
+  updateStrikeDisplay();
+  flashStrike();
+
+  advanceTurn();
+}
+
+function endRound(){
+  roundLocked = true;
+  stopTimer();
+  document.getElementById('strikeBtn').disabled = true;
+  document.getElementById('nextBtn').disabled = false;
+  document.getElementById('startTimerBtn').disabled = true;
+  updateTurnDisplay();
+  ROUNDS[currentRound].answers.forEach((_, idx) => {
+    const row = document.getElementById('row-' + idx);
+    if(!row.classList.contains('revealed')) row.classList.add('disabled');
+  });
+
+  if(currentRound === ROUNDS.length - 1){
+    document.getElementById('nextBtn').textContent = '🏆 SHOW WINNER';
+  }
+}
+
+function nextRound(){
+  if(currentRound === ROUNDS.length - 1){
+    showWinner();
+    return;
+  }
+  const next = currentRound + 1;
+  loadRound(next);
+}
+
+function showWinner(){
+  document.getElementById('board').style.display = 'none';
+  document.getElementById('timerRowEl').style.display = 'none';
+  document.getElementById('roundNav').style.display = 'none';
+  document.getElementById('strikesRowEl').style.display = 'none';
+  document.getElementById('controlsRowEl').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('strikeBtn').style.display = 'none';
+
+  const nameA = document.getElementById('nameA').value || 'TEAM 01';
+  const nameB = document.getElementById('nameB').value || 'TEAM 02';
+  let resultText, resultSub;
+  if(scores.A > scores.B){
+    resultText = `🏆 ${nameA} WINS!`;
+    resultSub = `${nameA}: ${scores.A}  vs  ${nameB}: ${scores.B}`;
+    playFanfareSound();
+    burstConfetti();
+  } else if(scores.B > scores.A){
+    resultText = `🏆 ${nameB} WINS!`;
+    resultSub = `${nameB}: ${scores.B}  vs  ${nameA}: ${scores.A}`;
+    playFanfareSound();
+    burstConfetti();
+  } else {
+    resultText = `🤝 IT'S A TIE!`;
+    resultSub = `${nameA}: ${scores.A}  vs  ${nameB}: ${scores.B}`;
+    beep(440, 0.2, 'sine', 0.25, 0);
+    beep(440, 0.2, 'sine', 0.25, 0.25);
+  }
+
+  document.getElementById('questionText').textContent = '';
+  document.getElementById('roundProgress').textContent = 'FINAL RESULTS';
+  document.getElementById('winnerBox').style.display = 'block';
+  document.getElementById('winnerText').textContent = resultText;
+  document.getElementById('winnerSub').textContent = resultSub;
+}
+
+function adjustScore(team, delta){
+  scores[team] += delta;
+  if(scores[team] < 0) scores[team] = 0;
+  document.getElementById('score' + team).textContent = scores[team];
+}
+
+function resetGame(){
+  scores = { A: 0, B: 0 };
+  document.getElementById('scoreA').textContent = 0;
+  document.getElementById('scoreB').textContent = 0;
+  document.getElementById('startNameA').value = document.getElementById('nameA').value || 'TEAM 01';
+  document.getElementById('startNameB').value = document.getElementById('nameB').value || 'TEAM 02';
+  document.getElementById('startOverlay').style.display = 'flex';
+  loadRound(0, { skipToss: true });
+}
+
+document.getElementById('nameA').addEventListener('input', e => {
+  const v = e.target.value || 'TEAM 01';
+  document.getElementById('strikeLabelA').textContent = v + ' STRIKES';
+  document.getElementById('adminNameA').textContent = v;
+});
+document.getElementById('nameB').addEventListener('input', e => {
+  const v = e.target.value || 'TEAM 02';
+  document.getElementById('strikeLabelB').textContent = v + ' STRIKES';
+  document.getElementById('adminNameB').textContent = v;
+});
+
+function toggleDrawer(){
+  document.getElementById('adminDrawer').classList.toggle('open');
+  document.getElementById('adminBackdrop').classList.toggle('open');
+}
+
+function beginGame(){
+  const a = document.getElementById('startNameA').value.trim() || 'TEAM 01';
+  const b = document.getElementById('startNameB').value.trim() || 'TEAM 02';
+  document.getElementById('nameA').value = a;
+  document.getElementById('nameB').value = b;
+  document.getElementById('strikeLabelA').textContent = a + ' STRIKES';
+  document.getElementById('strikeLabelB').textContent = b + ' STRIKES';
+  document.getElementById('adminNameA').textContent = a;
+  document.getElementById('adminNameB').textContent = b;
+  playStartSound();
+  document.getElementById('startOverlay').style.display = 'none';
+  runCoinToss();
+}
+
+buildMarquee();
+loadRound(0, { skipToss: true });
+</script>
+</body>
+</html>
